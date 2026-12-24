@@ -144,6 +144,9 @@
       { "binding": "OAUTH_KV", "id": "afc28b10107f4fc591857970d92dc62c" },
     ],
     "observability": {
+      // Addresses can carry sign-in codes, so records keep none of their query.
+      "redact_query_string": true,
+      "issues": { "enabled": true },
       "logs": {
         "enabled": true,
         "head_sampling_rate": 1,
@@ -168,6 +171,9 @@
   // and traces are captured, not sampled — fine at this deployment's current
   // volume; revisit if usage grows enough that log volume/cost matters.
   "observability": {
+    // Addresses can carry sign-in codes, so records keep none of their query.
+    "redact_query_string": true,
+    "issues": { "enabled": true },
     "logs": {
       "enabled": true,
       "head_sampling_rate": 1,
